@@ -229,7 +229,8 @@ def runPylintWith(rules, files, cwd, rcfile_path=None):
         '--msg-template="{path}:{line}: [{msg_id}({symbol}), {obj}] {msg}"',
         '--load-plugins=pylint_django',
         '--disable=django-installed-checker,django-model-checker',
-        '--load-plugins=pylint_flask'] +
+        '--load-plugins=pylint_flask',
+        '--jobs=1'] +
         rcfile_option +
         rules,
         files,
