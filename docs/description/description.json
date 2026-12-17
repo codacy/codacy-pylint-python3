@@ -222,7 +222,7 @@
   {
     "patternId": "W0177",
     "title": "nan-comparison (W0177)",
-    "description": "Comparison %s should be %s Used when an expression is compared to NaN values like numpy.NaN and float('nan')."
+    "description": "Comparison %s should be %s Used when an expression is compared to NaN values like math.nan, numpy.nan or float('nan')."
   },
   {
     "patternId": "W0199",
@@ -791,7 +791,7 @@
   {
     "patternId": "C0321",
     "title": "multiple-statements (C0321)",
-    "description": "More than one statement on a single line Used when more than on statement are found on the same line."
+    "description": "More than one statement on a single line Used when more than one statement is found on the same line."
   },
   {
     "patternId": "C0325",
@@ -812,6 +812,11 @@
     "patternId": "E0402",
     "title": "relative-beyond-top-level (E0402)",
     "description": "Attempted relative import beyond top-level package Used when a relative import tries to access too many levels in the current package."
+  },
+  {
+    "patternId": "E0403",
+    "title": "invalid-lazy-import (E0403)",
+    "description": "Lazy import is not allowed %s Emitted when a PEP 810 lazy import is used where Python forbids it: inside a function, a class body or a try statement, or as a wildcard import. This is a SyntaxError. This message can't be emitted when using Python < 3.15."
   },
   {
     "patternId": "W0401",
@@ -1041,7 +1046,7 @@
   {
     "patternId": "R1716",
     "title": "chained-comparison (R1716)",
-    "description": "Simplify chained comparison between the operands This message is emitted when pylint encounters boolean operation like \"a < b and b < c\", suggesting instead to refactor it to \"a < b < c\""
+    "description": "Simplify chained comparison between the operands: %s This message is emitted when pylint encounters boolean operation like \"a < b and b < c\", suggesting instead to refactor it to \"a < b < c\""
   },
   {
     "patternId": "R1717",
@@ -1147,6 +1152,16 @@
     "patternId": "R1737",
     "title": "use-yield-from (R1737)",
     "description": "Use 'yield from' directly instead of yielding each element one by one Yielding directly from the iterator is faster and arguably cleaner code than yielding each element one by one in the loop."
+  },
+  {
+    "patternId": "R1738",
+    "title": "chained-comparison-all-equal (R1738)",
+    "description": "Simplify chained comparison cycle to equality between the operands: %s Emitted when the operands of a boolean condition form a cycle of weak inequalities (<= or >=). The condition is equivalent to checking that all the operands are equal."
+  },
+  {
+    "patternId": "R1739",
+    "title": "impossible-comparison (R1739)",
+    "description": "This comparison always evaluates to False Emitted when a boolean condition contains a chain of comparisons that is logically contradictory and can never be true (e.g. a > b and b > a)."
   },
   {
     "patternId": "C0117",
@@ -1426,7 +1441,7 @@
   {
     "patternId": "W1402",
     "title": "anomalous-unicode-escape-in-string (W1402)",
-    "description": "Anomalous Unicode escape in byte string: '%s'. String constant might be missing an r or u prefix. Used when an escape like u is encountered in a byte string where it has no effect."
+    "description": "Anomalous Unicode escape in byte string: '%s'. String constant might be missing an r or u prefix. Used when an escape like \\u is encountered in a byte string where it has no effect."
   },
   {
     "patternId": "W1404",
@@ -1461,7 +1476,7 @@
   {
     "patternId": "E1111",
     "title": "assignment-from-no-return (E1111)",
-    "description": "Assigning result of a function call, where the function has no return Used when an assignment is done on a function call but the inferred function doesn't return anything."
+    "description": "Assigning result of a function call, but %r returns None%s Used when an assignment is done on a function call but the inferred function doesn't return anything."
   },
   {
     "patternId": "E1120",
@@ -1647,6 +1662,16 @@
     "patternId": "W2606",
     "title": "using-positional-only-args-in-unsupported-version (W2606)",
     "description": "Positional-only arguments are not supported by all versions included in the py-version setting Used when the py-version set by the user is lower than 3.8 and pylint encounters positional-only arguments."
+  },
+  {
+    "patternId": "W2607",
+    "title": "using-comprehension-unpacking-in-unsupported-version (W2607)",
+    "description": "Unpacking in comprehensions is not supported by all versions included in the py-version setting Used when the py-version set by the user is lower than 3.15 and pylint encounters the * or ** unpacking added by PEP 798 in a comprehension."
+  },
+  {
+    "patternId": "W2608",
+    "title": "using-lazy-import-in-unsupported-version (W2608)",
+    "description": "Lazy imports are not supported by all versions included in the py-version setting Used when the py-version set by the user is lower than 3.15 and pylint encounters the lazy import added by PEP 810."
   },
   {
     "patternId": "E0601",

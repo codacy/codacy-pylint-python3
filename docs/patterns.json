@@ -1,6 +1,6 @@
 {
   "name": "pylintpython3",
-  "version": "4.0.8",
+  "version": "4.2.0",
   "patterns": [
     {
       "patternId": "E0100",
@@ -971,6 +971,12 @@
       "enabled": false
     },
     {
+      "patternId": "E0403",
+      "level": "Error",
+      "category": "CodeStyle",
+      "enabled": false
+    },
+    {
       "patternId": "W0401",
       "level": "Warning",
       "category": "CodeStyle",
@@ -1368,6 +1374,18 @@
     },
     {
       "patternId": "R1737",
+      "level": "Info",
+      "category": "CodeStyle",
+      "enabled": false
+    },
+    {
+      "patternId": "R1738",
+      "level": "Info",
+      "category": "CodeStyle",
+      "enabled": false
+    },
+    {
+      "patternId": "R1739",
       "level": "Info",
       "category": "CodeStyle",
       "enabled": false
@@ -1968,6 +1986,18 @@
     },
     {
       "patternId": "W2606",
+      "level": "Warning",
+      "category": "CodeStyle",
+      "enabled": false
+    },
+    {
+      "patternId": "W2607",
+      "level": "Warning",
+      "category": "CodeStyle",
+      "enabled": false
+    },
+    {
+      "patternId": "W2608",
       "level": "Warning",
       "category": "CodeStyle",
       "enabled": false
