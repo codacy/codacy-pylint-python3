@@ -228,11 +228,13 @@ def runPylintWith(rules, files, cwd, rcfile_path=None):
         '--output-format=parseable',
         '--msg-template="{path}:{line}: [{msg_id}({symbol}), {obj}] {msg}"',
         '--load-plugins=pylint_django',
-        '--disable=django-installed-checker,django-model-checker,django-not-configured',
+        '--disable=django-installed-checker,django-model-checker',
         '--load-plugins=pylint_flask',
         '--jobs=1'] +
         rcfile_option +
-        rules,
+        rules +
+        # Keep last so a configured --enable (e.g. E5110) cannot re-enable it.
+        ['--disable=django-not-configured'],
         files,
         cwd)
     return parseResult(res)

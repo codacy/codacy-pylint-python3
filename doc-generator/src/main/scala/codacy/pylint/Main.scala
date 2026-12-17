@@ -35,7 +35,7 @@ object Main {
   }
 
   val doc = JsoupBrowser().get(
-    s"https://pylint.pycqa.org/en/v$version/user_guide/checkers/features.html"
+    "https://pylint.readthedocs.io/en/stable/user_guide/checkers/features.html"
   )
   val basic = (doc >> elementList("#basic-checker-messages")) ++
     (doc >> elementList("#classes-checker-messages")) ++
