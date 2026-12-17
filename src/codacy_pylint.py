@@ -228,7 +228,7 @@ def runPylintWith(rules, files, cwd, rcfile_path=None):
         '--output-format=parseable',
         '--msg-template="{path}:{line}: [{msg_id}({symbol}), {obj}] {msg}"',
         '--load-plugins=pylint_django',
-        '--disable=django-installed-checker,django-model-checker',
+        '--disable=django-installed-checker,django-model-checker,django-not-configured',
         '--load-plugins=pylint_flask'] +
         rcfile_option +
         rules,
