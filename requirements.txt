@@ -9,4 +9,4 @@ SaltPyLint==2024.2.5
 jsonpickle==4.1.4
 asttokens==3.0.2
 pylint-beam==0.1.2
-pylint-pytest==1.1.8
+pylint-pytest==1.1.9.post1
